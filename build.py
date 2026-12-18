@@ -13,29 +13,42 @@ NAV = [('index.html', '/', 'Inicio'), ('privacidad.html', '/privacidad', 'Privac
 
 def page(file, title, desc, body):
     nav = ''.join(f'<a href="{href}"{" aria-current=\"page\"" if f == file else ""}>{label}</a>' for f, href, label in NAV)
+    path = next(href for f, href, _ in NAV if f == file) if any(f == file for f, _, _ in NAV) else '/'
     html = f'''<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="https://motarch.es{path}">
+<meta name="theme-color" content="#F2F1EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Motarch">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="https://motarch.es{path}">
+<meta property="og:image" content="https://motarch.es/apple-touch-icon.png">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/BarlowCondensed_700Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <header>
-<a class="brand" href="/"><img src="/logo.svg" alt="">Motarch</a>
-<nav>{nav}</nav>
+<a class="brand" href="/" aria-label="Motarch, inicio"><img src="/logo.svg" alt="">Motarch</a>
+<nav aria-label="Principal">{nav}</nav>
 </header>
-<main>
+<main id="contenido">
 {body.strip()}
 </main>
 <footer>
-<a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/soporte">Soporte</a>
-<p>© 2026 Motarch</p>
+<nav aria-label="Legal"><a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/soporte">Soporte</a></nav>
+<p>© 2026 Motarch · <a href="mailto:soporte@motarch.es">soporte@motarch.es</a></p>
 </footer>
 </body>
 </html>
@@ -165,24 +178,29 @@ page('soporte.html', 'Soporte · Motarch', 'Ayuda y contacto de Motarch.', f'''
 
 <h2>Preguntas frecuentes</h2>
 <div class="card">
-<h2>No me llega el código por correo</h2>
+<h3>No me llega el código por correo</h3>
 <p>Mira en la carpeta de spam o de promociones. El correo llega desde <strong>no-reply@motarch.es</strong>. Si pasados unos minutos no aparece, pide otro código desde la app.</p>
 </div>
 <div class="card">
-<h2>He olvidado mi contraseña</h2>
+<h3>He olvidado mi contraseña</h3>
 <p>En la pantalla de inicio de sesión, pulsa «He olvidado mi contraseña». Te enviaremos un código para crear una nueva.</p>
 </div>
 <div class="card">
-<h2>Cómo borro mi cuenta</h2>
+<h3>Cómo borro mi cuenta</h3>
 <p>En la app, ve a Ajustes → Borrar cuenta. Se eliminan tus datos y archivos de forma definitiva. Si ya no tienes la app, escríbenos a {MAIL} desde el correo de tu cuenta.</p>
 </div>
 <div class="card">
-<h2>He vendido la moto</h2>
+<h3>He vendido la moto</h3>
 <p>Desde la ficha de la moto puedes transferirla al comprador con su historial. Con PRO también puedes exportar el historial en PDF para entregarlo con la moto.</p>
 </div>
 <div class="card">
-<h2>No me llegan los avisos</h2>
+<h3>No me llegan los avisos</h3>
 <p>Comprueba que las notificaciones de Motarch están permitidas en los ajustes del móvil y activadas en Ajustes → Notificaciones dentro de la app.</p>
 </div>
+''')
+page('404.html', 'Página no encontrada · Motarch', 'Esta página no existe.', '''
+<h1>Página no encontrada</h1>
+<p class="lead">La dirección no existe o ha cambiado.</p>
+<p><a href="/">Volver al inicio</a> · <a href="/soporte">Soporte</a></p>
 ''')
 print('ok')
