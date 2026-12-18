@@ -22,7 +22,7 @@ a { color: var(--accent); text-underline-offset: 2px; }
 .skip { position: absolute; left: -9999px; top: 8px; background: var(--surface); color: var(--text); padding: 10px 14px; border-radius: 8px; z-index: 1; }
 .skip:focus { left: 12px; }
 
-header, main, footer { max-width: 720px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+header, main, footer, .wrap { max-width: 720px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
 header { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 8px; }
 header a.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: italic 800 26px/1 var(--display); letter-spacing: 0.5px; min-height: 44px; }
 header img { width: 40px; height: 40px; border-radius: 10px; }
@@ -45,10 +45,6 @@ p, li { text-wrap: pretty; }
 .lead { font-size: 19px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2px 20px 6px; margin: 16px 0; }
 .card > h2:first-child, .card > h3:first-child { margin-top: 18px; }
-.hero { text-align: center; padding: 32px 0 8px; }
-.hero img { width: 112px; height: 112px; border-radius: 26px; }
-.hero h1 { font-style: italic; font-weight: 800; font-size: 56px; margin-top: 12px; }
-.badge { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); font-size: 15px; }
 ul { padding-left: 22px; }
 li { margin: 6px 0; }
 mark.pendiente { background: #FACC15; color: #171717; padding: 0 4px; border-radius: 4px; }
@@ -56,3 +52,51 @@ footer { color: var(--muted); font-size: 15px; padding-top: 12px; padding-bottom
 footer nav { margin-left: 0; flex-wrap: wrap; border-top: 0; width: auto; justify-content: flex-start; }
 footer nav a { padding-left: 0; padding-right: 16px; }
 footer p { margin: 4px 0 0; }
+
+/* Portada. Cabecera, pie y franjas comparten el ancho de 1120 px; las páginas de texto siguen a 720. */
+header, footer, .wrap { max-width: 1120px; }
+main.home { max-width: none; padding: 0; }
+.wrap { margin: 0 auto; }
+
+/* Franja asfalto con el cuentakilómetros de la app: lo único llamativo de la página. */
+.hero { background: #1E2126; color: #F5F5F5; padding: clamp(40px, 7vw, 96px) 0 clamp(44px, 7vw, 88px); }
+@media (prefers-color-scheme: dark) { .hero { background: #1A1C20; border-block: 1px solid var(--border); } }
+.hero .wrap { display: grid; gap: 36px; }
+.dash { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; order: -1; }
+/* En pantallas anchas, texto a la izquierda y cuentakilómetros a la derecha. */
+@media (min-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 56px; }
+  .dash { order: 0; align-items: flex-end; }
+  .dash .odo { font-size: clamp(54px, 5.6vw, 80px); }
+}
+.odo { --h: 1.2em; display: inline-flex; align-items: center; gap: .22em; font: 700 clamp(38px, 12.5vw, 72px)/1 var(--display);
+  background: #0B0B0C; border: 1px solid #2E2E31; border-radius: .14em; padding: .1em; box-shadow: 0 .14em .4em rgb(0 0 0 / .35); }
+.cells { display: flex; gap: .05em; }
+.cell { width: .78em; height: var(--h); overflow: hidden; background: #161618; border-radius: .06em; text-align: center;
+  font-variant-numeric: tabular-nums; color: #F5F5F5;
+  /* Sombra arriba y abajo, como el tambor de un cuentakilómetros mecánico. */
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.reel { display: block; width: min-content; margin: 0 auto; line-height: var(--h); word-spacing: 100vw; transform: translateY(calc(var(--d) * var(--h) * -1)); }
+.unit { font-size: .32em; color: #A3A3A3; padding-right: .3em; text-transform: uppercase; letter-spacing: .06em; }
+.plate { display: inline-flex; align-items: stretch; background: #fff; color: #111; border: 2px solid #111; border-radius: 5px; overflow: hidden;
+  font: 700 clamp(22px, 3vw, 30px)/1.2 var(--display); letter-spacing: .06em; padding-right: 10px; }
+.plate .eu { background: #1D3F9C; color: #fff; font-size: .45em; display: flex; align-items: flex-end; padding: 0 5px 2px; margin-right: 10px; letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Al cargar, los rodillos giran desde cero una sola vez; el de la derecha llega el último. */
+  .reel { animation: roll 1.6s cubic-bezier(.2, .8, .25, 1) both; }
+  .cell:nth-child(2) .reel { animation-delay: .05s; } .cell:nth-child(3) .reel { animation-delay: .1s; }
+  .cell:nth-child(4) .reel { animation-delay: .15s; } .cell:nth-child(5) .reel { animation-delay: .2s; }
+  .cell:nth-child(6) .reel { animation-delay: .25s; }
+  @keyframes roll { from { transform: translateY(0); } }
+}
+.hero h1 { font: italic 800 clamp(40px, 6.4vw, 72px)/1.02 var(--display); letter-spacing: .2px; margin: 0; max-width: 13ch; }
+.hero .lead { color: #D4D4D4; font-size: clamp(18px, 2vw, 21px); max-width: 34em; margin: 18px 0 0; }
+.hero .soon { color: #A3A3A3; font-size: 16px; margin: 22px 0 0; }
+
+.features { padding: clamp(40px, 6vw, 80px) 0 clamp(32px, 5vw, 64px); }
+.features h2 { margin-top: 0; }
+.features ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px 40px; }
+.features li { border-top: 2px solid var(--text); padding-top: 12px; margin: 0; }
+.features h3 { margin: 0 0 4px; font-size: 24px; }
+.features li p { margin: 0 0 20px; color: var(--muted); max-width: 32em; }
+.contact { margin: 28px 0 0; }

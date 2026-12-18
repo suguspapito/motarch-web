@@ -11,7 +11,8 @@ UPDATED = '18 de diciembre de 2026'
 NAV = [('index.html', '/', 'Inicio'), ('privacidad.html', '/privacidad', 'Privacidad'),
        ('condiciones.html', '/condiciones', 'Condiciones'), ('soporte.html', '/soporte', 'Soporte')]
 
-def page(file, title, desc, body):
+def page(file, title, desc, body, home=False):
+    main_cls = ' class="home"' if home else ''
     nav = ''.join(f'<a href="{href}"{" aria-current=\"page\"" if f == file else ""}>{label}</a>' for f, href, label in NAV)
     path = next(href for f, href, _ in NAV if f == file) if any(f == file for f, _, _ in NAV) else '/'
     html = f'''<!DOCTYPE html>
@@ -43,7 +44,7 @@ def page(file, title, desc, body):
 <a class="brand" href="/" aria-label="Motarch, inicio"><img src="/logo.svg" alt="">Motarch</a>
 <nav aria-label="Principal">{nav}</nav>
 </header>
-<main id="contenido">
+<main id="contenido"{main_cls}>
 {body.strip()}
 </main>
 <footer>
@@ -55,27 +56,43 @@ def page(file, title, desc, body):
 '''
     (OUT / file).write_text(html, encoding='utf-8')
 
+# Cuentakilómetros de la portada: los mismos rodillos que en la app (src/components/Odometer.tsx).
+KM = '018452'
+REELS = ''.join(f'<span class="cell"><span class="reel" style="--d:{d}">0 1 2 3 4 5 6 7 8 9</span></span>' for d in KM)
+
+FEATURES = [
+    ('Todo el historial', 'Mantenimientos, averías, piezas, talleres y lo que costó cada cosa, moto a moto.'),
+    ('Avisos antes de que toque', 'Aceite, cadena o correa, ITV y seguro: te avisa por kilómetros o por fecha.'),
+    ('Kilómetros u horas', 'Las motos de campo cuentan horas de motor, y la app también.'),
+    ('Los papeles, a mano', 'Facturas, fotos, ITV, seguro y otros vencimientos, junto a cada moto.'),
+    ('Lo que te cuesta', 'El gasto por año y por categoría, y la comparativa entre tus motos.'),
+    ('Si vendes la moto', 'Pasa el historial al comprador con un código. Con PRO, también en PDF.'),
+]
+FEATURE_HTML = ''.join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in FEATURES)
+
 page('index.html', 'Motarch: el cuaderno de mantenimiento de tu moto',
-     'Lleva el mantenimiento, las averías, la ITV, el seguro y los gastos de tus motos en el móvil.', '''
+     'Lleva el mantenimiento, las averías, la ITV, el seguro y los gastos de tus motos en el móvil.', f'''
 <section class="hero">
-<img src="/logo.svg" alt="Logotipo de Motarch">
-<h1>Motarch</h1>
-<p class="lead">El cuaderno de mantenimiento de tu moto, en el móvil.</p>
-<span class="badge">Próximamente en App Store y Google Play</span>
-</section>
-<div class="card">
-<h2>Qué puedes hacer</h2>
-<ul>
-<li><strong>Historial completo:</strong> mantenimientos, averías, piezas, talleres y costes de cada moto.</li>
-<li><strong>Tareas y avisos:</strong> la app te recuerda el cambio de aceite, la cadena o la correa, la ITV y el seguro antes de que toque.</li>
-<li><strong>Kilómetros u horas:</strong> también para motos de campo que cuentan horas de motor.</li>
-<li><strong>Documentos:</strong> facturas, fotos, ITV, seguro y otros vencimientos en un solo sitio.</li>
-<li><strong>Gastos:</strong> estadísticas por año y por categoría, y comparativa entre tus motos.</li>
-<li><strong>Al vender la moto:</strong> transfiere su historial al comprador. Con PRO, expórtalo también en PDF.</li>
-</ul>
+<div class="wrap">
+<div class="copy">
+<h1>El cuaderno de mantenimiento de tu moto</h1>
+<p class="lead">Apunta cada revisión, avería y gasto. Motarch te avisa del aceite, la cadena, la ITV y el seguro antes de que toque.</p>
+<p class="soon">Próximamente en App Store y Google Play</p>
 </div>
-<p>¿Dudas o sugerencias? Escríbenos a ''' + MAIL + '''.</p>
-''')
+<div class="dash" role="img" aria-label="Cuentakilómetros con 18.452 km y matrícula 1234 KLM, como en la app">
+<div class="odo"><span class="cells">{REELS}</span><span class="unit">km</span></div>
+<span class="plate"><span class="eu">E</span>1234 KLM</span>
+</div>
+</div>
+</section>
+<section class="features">
+<div class="wrap">
+<h2>Qué puedes hacer</h2>
+<ul>{FEATURE_HTML}</ul>
+<p class="contact">¿Dudas o sugerencias? Escríbenos a {MAIL}.</p>
+</div>
+</section>
+''', home=True)
 
 page('privacidad.html', 'Política de privacidad · Motarch', 'Cómo trata Motarch tus datos personales.', f'''
 <h1>Política de privacidad</h1>
