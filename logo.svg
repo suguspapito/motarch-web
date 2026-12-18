@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="1024" height="1024" role="img" aria-label="Motarch: tuerca con M">
+  <rect width="320" height="320" rx="72" fill="#14110F"/>
+  <polygon points="160,50 258,106 258,214 160,270 62,214 62,106" fill="none" stroke="#FF6A1A" stroke-width="22" stroke-linejoin="round"/>
+  <polyline points="112,208 112,118 160,164 208,118 208,208" fill="none" stroke="#F5F1EA" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
