@@ -2,9 +2,9 @@
 import sys, pathlib
 OUT = pathlib.Path(sys.argv[1])
 P = '<mark class="pendiente">{}</mark>'
-RESP_NAME = P.format('nombre o razón social')
-RESP_NIF = P.format('NIF')
-RESP_ADDR = P.format('dirección')
+RESP_NAME = 'Alejandro Abanses'
+RESP_NIF = 'DNI 25210225V'
+RESP_ADDR = 'Calle Campamento 13, 50191 Juslibol, Zaragoza'
 MAIL = '<a href="mailto:soporte@motarch.es">soporte@motarch.es</a>'
 UPDATED = '18 de diciembre de 2026'
 
